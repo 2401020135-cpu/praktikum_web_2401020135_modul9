@@ -5,10 +5,20 @@ use App\Http\Controllers\BukuController;
 use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/login', [LoginController::class, 'show'])->name('login');
-Route::post('/login', [LoginController::class, 'login'])->name('login.proses');
+// throttle: batasi 5 percobaan/menit untuk mencegah brute-force password
+Route::post('/login', [LoginController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('login.proses');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// Semua route buku hanya untuk pengguna yang sudah login
+// Lapis 1: harus login (authentication)
 Route::middleware('auth')->group(function () {
-    Route::resource('buku', BukuController::class)->except('show');
+
+    // Daftar boleh dilihat admin & pembaca
+    Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+
+    // Lapis 2: hanya yang lolos Gate 'kelola-buku' (authorization)
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)->except(['index', 'show']);
+    });
 });

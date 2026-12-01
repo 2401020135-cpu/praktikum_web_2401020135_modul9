@@ -38,7 +38,7 @@ class LoginController extends Controller
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
-        $request->session()->invalidate();       // batalkan session
+        $request->session()->invalidate();       // hapus data sesi
         $request->session()->regenerateToken();  // token CSRF baru
 
         return redirect()->route('login');
