@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Kategori extends Model
+{
+    // Whitelist kolom yang boleh diisi massal (proteksi mass assignment)
+    protected $fillable = ['nama'];
+
+    public function bukus(): HasMany
+    {
+        return $this->hasMany(Buku::class);
+    }
+}
