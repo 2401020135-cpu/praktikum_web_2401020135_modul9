@@ -62,11 +62,11 @@ Berikut rencana pekerjaan yang akan dilakukan pada Modul 14. Setiap pekerjaan di
 
 ## 6. Kriteria Penerimaan
 
-Kriteria penerimaan digunakan untuk memastikan fitur yang direncanakan sudah sesuai dengan kebutuhan pengguna.
+Data awal untuk semua kriteria: BK001 (Dasar PHP) dan BK002 (Belajar Laravel) pada kategori Pemrograman.
 
-- K1: Jika pembaca mencari buku menggunakan kata kunci Laravel, sistem hanya menampilkan BK002 (Belajar Laravel) tanpa kolom Aksi.
-- K2: Jika admin mencari buku menggunakan kata kunci Laravel, sistem menampilkan BK002 beserta tombol Ubah dan Hapus.
-- K3: Jika pengguna memilih kategori Pemrograman, sistem menampilkan BK001 (Dasar PHP) dan BK002 (Belajar Laravel).
-- K4: Jika kolom pencarian dikosongkan, sistem menampilkan seluruh data buku.
-- K5: Jika pembaca mencoba membuka halaman /buku/create secara langsung melalui URL, sistem menolak akses dengan status 403.
-- K6: Jika pengguna memasukkan kata kunci lebih dari 100 karakter atau memilih kategori yang tidak tersedia, sistem menolak input tersebut.
+- K1: Diberikan akun pembaca; ketika membuka `GET /buku?cari=Laravel`; maka hanya BK002 yang tampil dan tidak ada kolom Aksi.
+- K2: Diberikan akun admin; ketika membuka `GET /buku?cari=Laravel`; maka BK002 tampil beserta tombol Ubah dan Hapus.
+- K3: Diberikan akun admin atau pembaca; ketika membuka `GET /buku?kategori_id=1` (kategori Pemrograman); maka BK001 dan BK002 tampil.
+- K4: Diberikan akun admin atau pembaca; ketika membuka `GET /buku` tanpa kata kunci; maka seluruh buku tampil.
+- K5: Diberikan akun pembaca; ketika membuka `/buku/create` langsung lewat URL atau mengirim `POST /buku`; maka server menjawab 403 dan data tidak berubah.
+- K6: Diberikan akun admin atau pembaca; ketika `cari` lebih dari 100 karakter atau `kategori_id` tidak ada di tabel `kategoris`; maka permintaan ditolak oleh validasi.
