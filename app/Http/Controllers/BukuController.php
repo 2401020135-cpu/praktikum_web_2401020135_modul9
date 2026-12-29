@@ -11,14 +11,29 @@ use Illuminate\View\View;
 
 class BukuController extends Controller
 {
-    // READ: daftar buku. with('kategori') = eager loading,
-    // total 2 query (bukus + kategoris), bukan 1 + N query (N+1 problem)
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('buku.index', [
-            'bukus' => Buku::with('kategori')->orderBy('id')->get(),
+        $filter = $request->validate([
+            'cari'        => ['nullable', 'string', 'max:100'],
+            'kategori_id' => ['nullable', 'integer', 'exists:kategoris,id'],
         ]);
+ 
+        $cari       = trim((string) ($filter['cari'] ?? ''));
+        $kategoriId = $filter['kategori_id'] ?? null;
+        $kategoris  = Kategori::orderBy('nama')->get();
+            
+        $bukus = Buku::with('kategori')
+                ->when($cari !== '', fn ($q) =>
+        $q->where('judul', 'like', '%' . $cari . '%'))
+                ->when($kategoriId, fn ($q, $id) =>
+        $q->where('kategori_id', $id))
+                ->orderBy('kode')->get();
+            
+        return view('buku.index', compact(
+            'bukus', 'kategoris', 'cari', 'kategoriId'
+        ));
     }
+
 
     // CREATE: tampilkan form kosong
     public function create(): View
