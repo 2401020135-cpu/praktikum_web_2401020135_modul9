@@ -13,6 +13,7 @@
 </select></p><button type="submit">Terapkan</button></form>
 @can('kelola-buku') <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p> @endcan
 @if (session('status')) <p>{{ session('status') }}</p> @endif
+@foreach ($errors->all() as $pesan) <p>{{ $pesan }}</p> @endforeach
 <table border="1"><tr><th>Kode</th><th>Judul</th><th>Kategori</th>
 @can('kelola-buku') <th>Aksi</th> @endcan</tr>
 @forelse ($bukus as $buku)
