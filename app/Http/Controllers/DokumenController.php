@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Buku;
+use App\Models\Dokumen;
 use App\Models\Kategori;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-class BukuController extends Controller
+class DokumenController extends Controller
 {
     public function index(Request $request): View
     {
@@ -22,70 +22,66 @@ class BukuController extends Controller
         $kategoriId = $filter['kategori_id'] ?? null;
         $kategoris  = Kategori::orderBy('nama')->get();
             
-        $bukus = Buku::with('kategori')
+        $dokumens = Dokumen::with('kategori')
                 ->when($cari !== '', fn ($q) =>
         $q->where('judul', 'like', '%' . $cari . '%'))
                 ->when($kategoriId, fn ($q, $id) =>
         $q->where('kategori_id', $id))
-                ->orderBy('kode')->get();
+                ->orderBy('nomor')->get();
             
-        return view('buku.index', compact(
-            'bukus', 'kategoris', 'cari', 'kategoriId'
+        return view('dokumen.index', compact(
+            'dokumens', 'kategoris', 'cari', 'kategoriId'
         ));
     }
 
 
-    // CREATE: tampilkan form kosong
     public function create(): View
     {
-        return view('buku.form', [
-            'buku'      => new Buku(),
+        return view('dokumen.form', [
+            'dokumen'      => new Dokumen(),
             'kategoris' => Kategori::orderBy('nama')->get(),
         ]);
     }
 
-    // CREATE: simpan data setelah validasi
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'kode'        => ['required', 'max:10', 'unique:bukus,kode'],
+            'nomor'        => ['required', 'max:10', 'unique:dokumens,nomor'],
             'judul'       => ['required', 'max:255'],
             'kategori_id' => ['required', 'exists:kategoris,id'],
         ]);
 
-        Buku::create($data);
+        Dokumen::create($data);
 
-        return redirect()->route('buku.index')->with('status', 'Buku ditambahkan.');
+        return redirect()->route('dokumen.index')->with('status', 'Dokumen ditambahkan.');
     }
 
-    // UPDATE: tampilkan form berisi data lama (route model binding)
-    public function edit(Buku $buku): View
+    public function edit(Dokumen $dokumen): View
     {
-        return view('buku.form', [
-            'buku'      => $buku,
+        return view('dokumen.form', [
+            'dokumen'      => $dokumen,
             'kategoris' => Kategori::orderBy('nama')->get(),
         ]);
     }
 
-    // UPDATE: ignore id sendiri agar kode tidak dianggap duplikat dengan dirinya
-    public function update(Request $request, Buku $buku): RedirectResponse
+    public function update(Request $request, Dokumen $dokumen): RedirectResponse
     {
         $data = $request->validate([
-            'kode'        => ['required', 'max:10', Rule::unique('bukus', 'kode')->ignore($buku->id)],
+            'nomor'        => ['required', 'max:10', Rule::unique('dokumens', 'nomor')->ignore($dokumen->id)],
             'judul'       => ['required', 'max:255'],
             'kategori_id' => ['required', 'exists:kategoris,id'],
         ]);
 
-        $buku->update($data);
+        $dokumen->update($data);
 
-        return redirect()->route('buku.index')->with('status', 'Buku diperbarui.');
+        return redirect()->route('dokumen.index')->with('status', 'Dokumen diperbarui.');
     }
 
     // DELETE
-    public function destroy(Buku $buku): RedirectResponse
+    public function destroy(Dokumen $dokumen): RedirectResponse
     {
-        $buku->delete();
+        $dokumen->delete();
 
-        return redirect()->route('buku.index')->with('status', 'Buku dihapus.');
+        return redirect()->route('dokumen.index')->with('status', 'Dokumen dihapus.');
     }
 }

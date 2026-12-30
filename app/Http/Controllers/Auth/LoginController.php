@@ -26,7 +26,7 @@ class LoginController extends Controller
         if (Auth::attempt($data)) {
             // Regenerate ID session: mencegah session fixation
             $request->session()->regenerate();
-            return redirect()->intended(route('buku.index'));
+            return redirect()->intended(route('dokumen.index'));
         }
 
         // Pesan generik: tidak membocorkan apakah email terdaftar

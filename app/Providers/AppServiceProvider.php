@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Gate = "satpam" yang mengembalikan true/false.
         // Kompleksitas pengecekan: O(1), hanya membandingkan satu atribut.
-        Gate::define('kelola-buku', function (User $user): bool {
+        Gate::define('kelola-dokumen', function (User $user): bool {
         return $user->role === 'admin';
         });
     }
