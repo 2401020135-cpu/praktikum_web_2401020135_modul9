@@ -2,23 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\Buku;
+use App\Models\Dokumen;
 use App\Models\Kategori;
 use Illuminate\Database\Seeder;
 
-class BukuSeeder extends Seeder
+class DokumenSeeder extends Seeder
 {
     public function run(): void
     {
-        $k = Kategori::where('nama', 'Pemrograman')->firstOrFail();
+        $akademik    = Kategori::where('nama', 'Akademik')->firstOrFail();
+        $operasional = Kategori::where('nama', 'Operasional')->firstOrFail();
 
-        Buku::firstOrCreate(
-            ['kode' => 'BK001'],
-            ['judul' => 'Dasar PHP', 'kategori_id' => $k->id]
+        Dokumen::firstOrCreate(
+            ['nomor' => 'DK001'],
+            ['judul' => 'Panduan Praktikum', 'kategori_id' => $akademik->id]
         );
-        Buku::firstOrCreate(
-            ['kode' => 'BK002'],
-            ['judul' => 'Belajar Laravel', 'kategori_id' => $k->id]
+        Dokumen::firstOrCreate(
+        ['nomor' => 'DK002'],
+        ['judul' => 'SOP Laboratorium', 'kategori_id' => $operasional->id]
         );
     }
 }
