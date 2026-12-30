@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
         foreach (['admin' => 'Admin Arsip', 'pembaca' => 'Dosen Pembaca'] as $role => $nama) {
             $user = User::firstOrNew(['email' => $role . '@example.test']);
             $user->name = $nama;
-            $user->password = Hash::make('LatihanWeb123!'); // disimpan sebagai hash
+            $user->password = Hash::make('UASfitri!12'); // disimpan sebagai hash
             $user->role = $role;
             $user->save();
         }
