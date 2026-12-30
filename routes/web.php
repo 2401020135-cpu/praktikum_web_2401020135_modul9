@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BukuController;
+use App\Http\Controllers\DokumenController;
 use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/login', [LoginController::class, 'show'])->name('login');
@@ -13,12 +13,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Lapis 1: harus login (authentication)
 Route::middleware('auth')->group(function () {
+    Route::get('/dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
 
-    // Daftar boleh dilihat admin & pembaca
-    Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
-
-    // Lapis 2: hanya yang lolos Gate 'kelola-buku' (authorization)
-    Route::middleware('can:kelola-buku')->group(function () {
-        Route::resource('buku', BukuController::class)->except(['index', 'show']);
+    Route::middleware('can:kelola-dokumen')->group(function () {
+        Route::resource('dokumen', DokumenController::class)
+            ->parameters(['dokumen' => 'dokumen'])
+            ->except(['index', 'show']);
     });
 });

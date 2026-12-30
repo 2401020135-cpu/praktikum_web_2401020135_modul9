@@ -10,8 +10,8 @@ class Kategori extends Model
     // Whitelist kolom yang boleh diisi massal (proteksi mass assignment)
     protected $fillable = ['nama'];
 
-    public function bukus(): HasMany
+    public function dokumens(): HasMany
     {
-        return $this->hasMany(Buku::class);
+        return $this->hasMany(Dokumen::class); //artinya satu Kategori punya banyak  Dokumen
     }
 }

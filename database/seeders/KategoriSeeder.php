@@ -10,7 +10,7 @@ class KategoriSeeder extends Seeder
     public function run(): void
     {
         // firstOrCreate = idempotent: aman dijalankan berulang tanpa duplikat
-        Kategori::firstOrCreate(['nama' => 'Pemrograman']);
-        Kategori::firstOrCreate(['nama' => 'Basis Data']);
+        Kategori::firstOrCreate(['nama' => 'Akademik']);
+        Kategori::firstOrCreate(['nama' => 'Operasional']);
     }
 }
